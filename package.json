@@ -1,0 +1,15 @@
+{
+  "name": "panel-claude",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only phone dashboard for PC and Claude Code usage metrics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "password": "node scripts/set-password.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#23272e">
+  <meta name="color-scheme" content="dark">
+  <meta name="google" content="notranslate">
+  <title>panelClaude</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="host">panelClaude</h1>
+      <p class="muted" id="updated">Conectando…</p>
+    </div>
+    <span class="status" id="status" data-state="idle">Conectando</span>
+  </header>
+
+  <main id="app">
+    <div class="notice" id="notice" role="status" hidden></div>
+
+    <form class="login" id="login" hidden>
+      <h2>Iniciar sesión</h2>
+      <p class="muted">Usa la contraseña que elegiste en la PC.</p>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" required>
+      <button type="submit">Entrar</button>
+      <p class="login-error" id="login-error" role="alert"></p>
+    </form>
+
+    <section class="panel claude" aria-labelledby="claude-h">
+      <div class="section-head">
+        <h2 id="claude-h">Claude</h2>
+        <p class="muted" id="claude-activity"></p>
+      </div>
+      <div class="tiles" id="claude-tiles"></div>
+
+      <h3>Ventana de 5 horas <span class="hint">estimada</span></h3>
+      <div class="window" id="window"></div>
+
+      <h3>Últimos 7 días</h3>
+      <div class="bars" id="daily" role="img" aria-label="Tokens por día"></div>
+    </section>
+
+    <section class="panel activity" aria-label="Modelos y sesiones de Claude">
+      <h3 class="first">Por modelo · 7 días</h3>
+      <ul class="rows" id="models"></ul>
+
+      <h3>Sesiones recientes</h3>
+      <ul class="rows" id="sessions"></ul>
+    </section>
+
+    <section class="panel pc" aria-labelledby="pc-h">
+      <div class="section-head">
+        <h2 id="pc-h">PC</h2>
+        <p class="muted" id="pc-meta"></p>
+      </div>
+
+      <div class="gauges" id="gauges"></div>
+      <div class="cores" id="cores" aria-hidden="true"></div>
+
+      <div class="chart-block">
+        <div class="chart-head">
+          <span>Últimos 5 minutos</span>
+          <span class="legend"><i class="k-cpu"></i>CPU <i class="k-mem"></i>Memoria <i class="k-gpu"></i>GPU</span>
+        </div>
+        <svg class="spark" id="load-spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+
+      <div class="chart-block" id="net-block" hidden>
+        <div class="chart-head">
+          <span>Red</span>
+          <strong><span class="down" id="net-rx">–</span> <span class="up" id="net-tx">–</span></strong>
+        </div>
+        <svg class="spark" id="net-spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+
+      <h3>Discos</h3>
+      <div class="gauges small" id="disks"></div>
+
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <footer class="foot">
+      <button type="button" class="link" id="logout">Cerrar sesión en este dispositivo</button>
+    </footer>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
