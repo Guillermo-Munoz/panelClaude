@@ -49,3 +49,7 @@ Windows Firewall may ask to allow Node.js on private networks the first time: al
 ```sh
 npm test
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
